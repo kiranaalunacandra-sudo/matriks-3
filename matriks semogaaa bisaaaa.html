@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Kalkulator Matriks 2x2</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 20px; background: #f4f4f4; }
+    h2 { text-align: center; }
+    .matrix-container { display: flex; justify-content: center; gap: 40px; margin: 20px 0; }
+    .matrix { display: grid; grid-template-columns: repeat(2, 60px); gap: 10px; }
+    input[type="number"] { width: 60px; padding: 8px; font-size: 16px; }
+    select, button { margin-top: 20px; padding: 10px 15px; font-size: 16px; }
+    #result { margin-top: 30px; text-align: center; font-size: 18px; }
+    .result-matrix { display: inline-grid; grid-template-columns: repeat(2, 60px); gap: 10px; margin-top: 10px; }
+    .result-matrix div { background: #fff; padding: 10px; border: 1px solid #ccc; }
+  </style>
+</head>
+<body>
+
+<h2>Kalkulator Matriks 2x2</h2>
+
+<div class="matrix-container">
+  <div>
+    <h4>Matriks A</h4>
+    <div class="matrix">
+      <input type="number" id="a00">
+      <input type="number" id="a01">
+      <input type="number" id="a10">
+      <input type="number" id="a11">
+    </div>
+  </div>
+  <div>
+    <h4>Matriks B</h4>
+    <div class="matrix">
+      <input type="number" id="b00">
+      <input type="number" id="b01">
+      <input type="number" id="b10">
+      <input type="number" id="b11">
+    </div>
+  </div>
+</div>
+
+<div style="text-align: center;">
+  <select id="operation">
+    <option value="add">Penjumlahan</option>
+    <option value="subtract">Pengurangan</option>
+    <option value="multiply">Perkalian</option>
+  </select>
+  <br>
+  <button onclick="calculate()">Hitung</button>
+</div>
+
+<div id="result"></div>
+
+<script>
+  function getMatrix(prefix) {
+    return [
+      [parseFloat(document.getElementById(prefix + "00").value) || 0, parseFloat(document.getElementById(prefix + "01").value) || 0],
+      [parseFloat(document.getElementById(prefix + "10").value) || 0, parseFloat(document.getElementById(prefix + "11").value) || 0]
+    ];
+  }
+
+  function calculate() {
+    const A = getMatrix("a");
+    const B = getMatrix("b");
+    const op = document.getElementById("operation").value;
+    let result = [[0, 0], [0, 0]];
+
+    if (op === "add") {
+      for (let i = 0; i < 2; i++) {
+        for (let j = 0; j < 2; j++) {
+          result[i][j] = A[i][j] + B[i][j];
+        }
+      }
+    } else if (op === "subtract") {
+      for (let i = 0; i < 2; i++) {
+        for (let j = 0; j < 2; j++) {
+          result[i][j] = A[i][j] - B[i][j];
+        }
+      }
+    } else if (op === "multiply") {
+      result[0][0] = A[0][0]*B[0][0] + A[0][1]*B[1][0];
+      result[0][1] = A[0][0]*B[0][1] + A[0][1]*B[1][1];
+      result[1][0] = A[1][0]*B[0][0] + A[1][1]*B[1][0];
+      result[1][1] = A[1][0]*B[0][1] + A[1][1]*B[1][1];
+    }
+
+    showResult(result);
+  }
+
+  function showResult(matrix) {
+    const resultDiv = document.getElementById("result");
+    resultDiv.innerHTML = "<h4>Hasil:</h4><div class='result-matrix'>" +
+      `<div>${matrix[0][0]}</div><div>${matrix[0][1]}</div>` +
+      `<div>${matrix[1][0]}</div><div>${matrix[1][1]}</div>` +
+      "</div>";
+  }
+</script>
+
+</body>
+</html>
